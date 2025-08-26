@@ -1,0 +1,15 @@
+import os
+from PyPDF2 import PdfMerger
+
+folder_path = r'C:\Test_Directory'
+pdf_files = sorted([f for f in os.listdir(folder_path) if f.lower().endswith('.pdf')])
+
+merger = PdfMerger()
+
+for pdf in pdf_files:
+    merger.append(os.path.join(folder_path, pdf))
+
+output_path = os.path.join(folder_path, 'combined.pdf')
+merger.write(output_path)
+merger.close()
+print(f'Merged {len(pdf_files)} PDFs into {output_path}')
